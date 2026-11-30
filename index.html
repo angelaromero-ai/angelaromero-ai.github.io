@@ -3,39 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
   <title>Ángela Romero · AI Product Builder</title>
   <meta name="description" content="Product Designer → Product Manager → AI Product Builder. I design, define and build products with AI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
+    /* Duo palette: near-black + white, with one electric blue reserved for the diagrams */
     :root {
-      --bg: #f6f3ec;
-      --surface: #ffffff;
-      --text: #17150f;
-      --muted: #6d685c;
-      --line: #e0dacd;
-      --accent: #e2541c;
-      --accent-soft: rgba(226, 84, 28, .12);
-      --design: #e2541c;
-      --product: #2f6fdf;
-      --build: #1f9d6b;
-      --glow: rgba(226, 84, 28, .16);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f0e0c;
-        --surface: #181613;
-        --text: #f3efe6;
-        --muted: #a29c8f;
-        --line: #2b2823;
-        --accent: #ff7a45;
-        --accent-soft: rgba(255, 122, 69, .14);
-        --design: #ff7a45;
-        --product: #6b9cff;
-        --build: #3fd39a;
-        --glow: rgba(255, 122, 69, .14);
-      }
+      color-scheme: dark;
+      --bg: #08090a;
+      --surface: #111214;
+      --panel: #0e0f11;
+      --text: #f7f8f8;
+      --muted: #8a8f98;
+      --line: rgba(255, 255, 255, .08);
+      --dots: rgba(255, 255, 255, .45);
+      --accent: #f7f8f8;
+      --blue: #0066ff;
+      --blue-soft: rgba(0, 102, 255, .16);
+      --glow: rgba(0, 102, 255, .16);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -106,7 +94,7 @@
     }
     .path .step:nth-child(1) { animation-delay: .1s; }
     .path .step:nth-child(3) { animation-delay: .35s; }
-    .path .step:nth-child(5) { animation-delay: .6s; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .path .step:nth-child(5) { animation-delay: .6s; border-color: var(--blue); color: var(--text); background: var(--blue-soft); }
     .path .arrow { opacity: 0; animation: rise .5s ease forwards; }
     .path .arrow:nth-child(2) { animation-delay: .25s; }
     .path .arrow:nth-child(4) { animation-delay: .5s; }
@@ -139,7 +127,7 @@
 
     /* ---------- Section heads ---------- */
     section.block { padding: 110px 0; border-top: 1px solid var(--line); }
-    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
     h2 { font: 400 clamp(36px, 5.5vw, 60px)/1.02 "Instrument Serif", Georgia, serif; letter-spacing: -.015em; margin: 0 0 18px; max-width: 18ch; }
     .sub { color: var(--muted); max-width: 56ch; margin: 0 0 56px; }
 
@@ -148,53 +136,49 @@
 
     /* ---------- Evolution (infographic) ---------- */
     .evo { display: grid; grid-template-columns: 1fr; gap: 40px; }
-    @media (min-width: 880px) { .evo { grid-template-columns: 420px 1fr; gap: 72px; } }
+    @media (min-width: 880px) { .evo { grid-template-columns: 500px 1fr; gap: 64px; } }
     .stack-wrap { position: sticky; top: 76px; align-self: start; z-index: 2; }
     @media (max-width: 879px) {
-      .stack-wrap { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 12px 0; }
+      .stack-wrap { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 12px 0; }
     }
-    .stack {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
-      padding: 22px; box-shadow: 0 20px 60px -30px rgba(0,0,0,.25);
+    .stack { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+    .stack-title { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+    /* Stacked layers: each new skill lands on top of the previous one */
+    .layers { position: relative; width: 100%; }
+    .layers svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .layers .sm { display: none; }
+    @media (max-width: 879px) { .layers .lg { display: none; } .layers .sm { display: block; } }
+    .lay { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .lay polygon {
+      fill: url(#layFill); stroke: var(--dots); stroke-width: 1.4;
+      stroke-dasharray: 1.5 5; stroke-linecap: round;
+      opacity: .16; transition: opacity .6s ease;
     }
-    .stack-title { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 18px; }
-    .venn { position: relative; width: 100%; aspect-ratio: 1.35; }
-    @media (max-width: 879px) { .venn { aspect-ratio: 2.4; } }
-    .venn .c {
-      position: absolute; width: 48%; aspect-ratio: 1; border-radius: 50%;
-      border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
-      display: grid; place-items: center; text-align: center;
-      font: 500 13px/1.2 "JetBrains Mono", monospace; color: var(--c);
-      opacity: .14; transform: scale(.82);
-      transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1);
-      mix-blend-mode: multiply;
+    .sm .lay polygon { fill: url(#layFillSm); }
+    .lay text {
+      font: italic 400 34px "Instrument Serif", Georgia, serif; letter-spacing: -.01em;
+      fill: var(--text); text-anchor: middle; dominant-baseline: middle;
+      opacity: .2; transition: opacity .6s ease;
     }
-    @media (prefers-color-scheme: dark) { .venn .c { mix-blend-mode: screen; } }
-    @media (max-width: 879px) { .venn .c { width: 34%; } }
-    .venn .c span { padding: 0 14%; }
-    .c.design { --c: var(--design); left: 4%; top: 4%; }
-    .c.product { --c: var(--product); right: 4%; top: 4%; }
-    .c.build { --c: var(--build); left: 26%; bottom: 0; }
-    @media (max-width: 879px) {
-      .c.design { left: 6%; top: 0; } .c.product { left: 33%; right: auto; top: 0; } .c.build { left: 60%; bottom: auto; top: 0; }
-    }
-    [data-step="1"] .c.design,
-    [data-step="2"] .c.design, [data-step="2"] .c.product,
-    [data-step="3"] .c { opacity: 1; transform: none; }
-    .center-dot {
-      position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(0);
-      width: 14px; height: 14px; border-radius: 50%; background: var(--text);
-      box-shadow: 0 0 0 6px var(--accent-soft);
-      transition: transform .6s cubic-bezier(.3,1.6,.4,1) .2s;
-    }
-    @media (max-width: 879px) { .center-dot { display: none; } }
-    [data-step="3"] .center-dot { transform: translate(-50%, -50%) scale(1); }
-    .stack-caption { margin-top: 14px; font-size: 14px; color: var(--muted); min-height: 2.6em; }
+    .sm .lay text { font-size: 26px; text-anchor: start; }
+    .lay.l2 { transform: translateY(-24px); }
+    .lay.l3 { transform: translateY(-48px); }
+    .sm .lay.l2, .sm .lay.l3 { transform: none; } /* mobile: no drop, only light-up (keeps labels readable) */
+    .stem { stroke: rgba(255,255,255,.22); stroke-width: 1.2; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+    .topglow { opacity: 0; transition: opacity .8s ease; }
+    [data-step="1"] .l1 polygon, [data-step="1"] .l1 text,
+    [data-step="2"] .l1 polygon, [data-step="2"] .l1 text, [data-step="2"] .l2 polygon, [data-step="2"] .l2 text,
+    [data-step="3"] .lay polygon, [data-step="3"] .lay text { opacity: 1; }
+    [data-step="2"] .lay.l2, [data-step="3"] .lay.l2, [data-step="3"] .lay.l3 { transform: none; }
+    [data-step="3"] .topglow { opacity: 1; }
+
+    .stack-caption { margin-top: 10px; font-size: 14px; color: var(--muted); min-height: 2.6em; }
     .stack-caption b { color: var(--text); font-weight: 600; }
     .stack-caption [data-cap] { display: none; }
     [data-step="1"] [data-cap="1"], [data-step="2"] [data-cap="2"], [data-step="3"] [data-cap="3"] { display: inline; }
     .progress { height: 3px; background: var(--line); border-radius: 3px; margin-top: 16px; overflow: hidden; }
-    .progress i { display: block; height: 100%; width: 33.3%; background: var(--accent); transition: width .6s ease; }
+    .progress i { display: block; height: 100%; width: 33.3%; background: var(--blue); box-shadow: 0 0 12px rgba(0,102,255,.8); transition: width .6s ease; }
     [data-step="2"] .progress i { width: 66.6%; }
     [data-step="3"] .progress i { width: 100%; }
 
@@ -203,34 +187,42 @@
     .chapter { opacity: .35; transition: opacity .5s ease; }
     .chapter.active { opacity: 1; }
     .chapter .num { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
-    .chapter .num b { color: var(--c); font-weight: 500; }
-    .chapter .num::before { content: ""; width: 28px; height: 1px; background: var(--c); }
+    .chapter .num b { color: var(--text); font-weight: 500; }
+    .chapter .num::before { content: ""; width: 28px; height: 1px; background: var(--blue); }
     .chapter h3 { font: 400 clamp(30px, 4vw, 42px)/1.05 "Instrument Serif", Georgia, serif; margin: 0 0 6px; }
     .chapter .where { font-weight: 500; margin: 0 0 16px; }
     .chapter .where small { color: var(--muted); font-weight: 400; }
     .chapter p { color: var(--muted); margin: 0 0 18px; max-width: 52ch; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
     .chips li { font: 400 12px/1 "JetBrains Mono", monospace; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
-    .ch-design { --c: var(--design); }
-    .ch-product { --c: var(--product); }
-    .ch-build { --c: var(--build); }
 
     /* ---------- Loop ---------- */
     .loop-grid { display: grid; gap: 48px; align-items: center; }
     @media (min-width: 880px) { .loop-grid { grid-template-columns: 1fr 1fr; } }
-    .loop { position: relative; width: min(420px, 100%); aspect-ratio: 1; margin: 0 auto; }
-    .loop svg { width: 100%; height: 100%; overflow: visible; }
-    .ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
-    .ring-progress { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 60 1200; animation: orbit 9s linear infinite; transform-origin: center; }
+    .loop { position: relative; width: min(520px, 100%); aspect-ratio: 1; margin: 0 auto; }
+    .loop::before {
+      content: ""; position: absolute; inset: 26%; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(0,102,255,.6) 0%, rgba(0,102,255,.25) 40%, rgba(0,102,255,0) 72%);
+      filter: blur(22px);
+    }
+    .loop svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+    .ring { fill: none; stroke: var(--dots); stroke-width: 1.6; stroke-dasharray: 1 7; stroke-linecap: round; }
+    .ring-progress { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 1200; animation: orbit 9s linear infinite; transform-origin: center; filter: drop-shadow(0 0 6px rgba(0,102,255,.9)); }
     @keyframes orbit { to { stroke-dashoffset: -1257; } }
-    .node circle { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; transition: stroke .3s, fill .3s; }
-    .node text { font: 500 13px "JetBrains Mono", monospace; fill: var(--text); text-anchor: middle; }
-    .node.hot circle { stroke: var(--accent); fill: var(--accent-soft); }
+    /* Each step: a dark disc hides the ring behind the word; the active one lights up with a blue halo */
+    .node .mask { fill: var(--bg); }
+    .node .halo { fill: url(#halo); opacity: 0; transition: opacity .5s ease; }
+    .node text {
+      font: italic 400 28px "Instrument Serif", Georgia, serif; fill: var(--muted);
+      text-anchor: middle; dominant-baseline: middle; transition: fill .5s ease;
+    }
+    .node.hot .halo { opacity: 1; }
+    .node.hot text { fill: var(--text); }
     .loop-center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
-    .loop-center div { font: italic 400 26px/1.1 "Instrument Serif", Georgia, serif; max-width: 9ch; }
+    .loop-center div { font: 500 12px/1.6 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text); max-width: 16ch; }
     .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
     .points li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
-    .points .k { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 0; text-align: center; }
+    .points .k { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--text); border: 1px solid var(--blue); background: var(--blue-soft); border-radius: 8px; padding: 8px 0; text-align: center; }
     .points b { display: block; font-weight: 600; margin-bottom: 2px; }
     .points span { color: var(--muted); }
 
@@ -247,10 +239,10 @@
     .contact h2 { margin: 0 auto 28px; max-width: 14ch; }
     .big-mail {
       display: inline-block; font: 400 clamp(22px, 4vw, 38px)/1.2 "Instrument Serif", Georgia, serif;
-      color: var(--text); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 4px;
+      color: var(--text); text-decoration: none; border-bottom: 2px solid var(--blue); padding-bottom: 4px;
       transition: color .2s; word-break: break-all;
     }
-    .big-mail:hover { color: var(--accent); }
+    .big-mail:hover { color: var(--muted); }
     .socials { display: flex; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
     footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 20px 40px; }
 
@@ -267,11 +259,8 @@
       .sub { margin-bottom: 36px; }
       .contact { padding: 88px 0 64px; }
       .stack-wrap { top: 60px; padding: 8px 0; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
-      .stack { padding: 10px 14px 12px; border-radius: 16px; box-shadow: 0 10px 30px -20px rgba(0,0,0,.3); }
-      .stack-title { margin-bottom: 6px; font-size: 11px; }
-      .venn { aspect-ratio: 4.2; }
-      .venn .c { width: 23%; font-size: 10px; }
-      .c.design { left: 14%; } .c.product { left: 38.5%; } .c.build { left: 63%; }
+      .stack { padding: 10px 14px 12px; border-radius: 16px; }
+      .stack-title { margin-bottom: 4px; font-size: 11px; }
       .stack-caption { display: none; }
       .progress { margin-top: 8px; }
       .chapters { gap: 72px; padding-top: 24px; }
@@ -330,11 +319,48 @@
           <div class="stack-wrap">
             <div class="stack">
               <div class="stack-title mono"><span>skill_stack.svg</span><span id="stepLabel">01 / 03</span></div>
-              <div class="venn" aria-hidden="true">
-                <div class="c design"><span>Design</span></div>
-                <div class="c product"><span>Product</span></div>
-                <div class="c build"><span>Build</span></div>
-                <div class="center-dot"></div>
+              <div class="layers" aria-hidden="true">
+                <!-- Desktop: three planes stacked in perspective -->
+                <svg class="lg" viewBox="-250 -235 500 425">
+                  <defs>
+                    <linearGradient id="layFill" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#0066ff" stop-opacity=".55"/>
+                      <stop offset=".6" stop-color="#0066ff" stop-opacity=".12"/>
+                      <stop offset="1" stop-color="#0066ff" stop-opacity=".02"/>
+                    </linearGradient>
+                    <radialGradient id="topGlow">
+                      <stop offset="0" stop-color="#3d8bff" stop-opacity=".8"/>
+                      <stop offset="1" stop-color="#0066ff" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse class="topglow" cx="0" cy="-120" rx="230" ry="110" fill="url(#topGlow)"/>
+                  <line class="stem" x1="-210" y1="-120" x2="-210" y2="120"/>
+                  <line class="stem" x1="210" y1="-120" x2="210" y2="120"/>
+                  <line class="stem" x1="0" y1="-58" x2="0" y2="182"/>
+                  <g class="lay l1"><g transform="translate(0,120)"><polygon points="0,-62 210,0 0,62 -210,0"/><text>Design</text></g></g>
+                  <g class="lay l2"><polygon points="0,-62 210,0 0,62 -210,0"/><text>Product</text></g>
+                  <g class="lay l3"><g transform="translate(0,-120)"><polygon points="0,-62 210,0 0,62 -210,0"/><text>Build</text></g></g>
+                </svg>
+                <!-- Mobile: compact version, labels to the right -->
+                <svg class="sm" viewBox="-200 -62 400 124">
+                  <defs>
+                    <linearGradient id="layFillSm" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#0066ff" stop-opacity=".6"/>
+                      <stop offset=".6" stop-color="#0066ff" stop-opacity=".14"/>
+                      <stop offset="1" stop-color="#0066ff" stop-opacity=".02"/>
+                    </linearGradient>
+                    <radialGradient id="topGlowSm">
+                      <stop offset="0" stop-color="#3d8bff" stop-opacity=".7"/>
+                      <stop offset="1" stop-color="#0066ff" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse class="topglow" cx="-55" cy="-32" rx="150" ry="46" fill="url(#topGlowSm)"/>
+                  <line class="stem" x1="-185" y1="-32" x2="-185" y2="32"/>
+                  <line class="stem" x1="75" y1="-32" x2="75" y2="32"/>
+                  <g class="lay l1"><g transform="translate(0,32)"><polygon points="-55,-24 75,0 -55,24 -185,0"/><text x="100">Design</text></g></g>
+                  <g class="lay l2"><polygon points="-55,-24 75,0 -55,24 -185,0"/><text x="100">Product</text></g>
+                  <g class="lay l3"><g transform="translate(0,-32)"><polygon points="-55,-24 75,0 -55,24 -185,0"/><text x="100">Build</text></g></g>
+                </svg>
               </div>
               <div class="stack-caption">
                 <span data-cap="1"><b class="en">Design.</b><b class="es">Diseño.</b> <span class="en">Users, interfaces and experiments.</span><span class="es">Usuarios, interfaces y experimentos.</span></span>
@@ -346,7 +372,7 @@
           </div>
 
           <div class="chapters">
-            <article class="chapter ch-design" data-step="1">
+            <article class="chapter" data-step="1">
               <div class="num mono"><b>01</b> Design · Lookiero</div>
               <h3><span class="en">Growth design at scale</span><span class="es">Growth design a escala</span></h3>
               <p class="where">Senior Product Designer, Growth <small>· <span class="en">6 years</span><span class="es">6 años</span></small></p>
@@ -355,7 +381,7 @@
               <ul class="chips"><li>UX/UI</li><li>A/B testing</li><li>Data-driven</li><li>Growth</li><li>B2C</li></ul>
             </article>
 
-            <article class="chapter ch-product" data-step="2">
+            <article class="chapter" data-step="2">
               <div class="num mono"><b>02</b> Product · Frenetic</div>
               <h3><span class="en">End-to-end product in deep-tech</span><span class="es">Producto completo en deep-tech</span></h3>
               <p class="where">Product Manager &amp; Design Lead <small>· Madrid — San Francisco</small></p>
@@ -364,7 +390,7 @@
               <ul class="chips"><li>Roadmap</li><li>Discovery</li><li>B2B SaaS</li><li><span class="en">AI agents</span><span class="es">Agentes de IA</span></li></ul>
             </article>
 
-            <article class="chapter ch-build" data-step="3">
+            <article class="chapter" data-step="3">
               <div class="num mono"><b>03</b> Build · <span class="en">Now</span><span class="es">Ahora</span></div>
               <h3><span class="en">Closing the loop with AI</span><span class="es">Cerrando el ciclo con IA</span></h3>
               <p class="where">AI Product Builder <small>· <span class="en">learning in public</span><span class="es">aprendiendo en abierto</span></small></p>
@@ -393,12 +419,19 @@
         </div>
         <div class="loop reveal" aria-hidden="true">
           <svg viewBox="-44 -44 528 528">
+            <defs>
+              <radialGradient id="halo">
+                <stop offset="0" stop-color="#0066ff" stop-opacity=".9"/>
+                <stop offset=".45" stop-color="#0066ff" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#0066ff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
             <circle class="ring" cx="220" cy="220" r="200"/>
             <circle class="ring-progress" cx="220" cy="220" r="200"/>
-            <g class="node" data-n="0"><circle cx="220" cy="20" r="38"/><text x="220" y="25">Discover</text></g>
-            <g class="node" data-n="1"><circle cx="420" cy="220" r="38"/><text x="420" y="225">Design</text></g>
-            <g class="node" data-n="2"><circle cx="220" cy="420" r="38"/><text x="220" y="425">Build</text></g>
-            <g class="node" data-n="3"><circle cx="20" cy="220" r="38"/><text x="20" y="225">Learn</text></g>
+            <g class="node" data-n="0"><circle class="mask" cx="220" cy="20" r="46"/><circle class="halo" cx="220" cy="20" r="70"/><text x="220" y="20">Discover</text></g>
+            <g class="node" data-n="1"><circle class="mask" cx="420" cy="220" r="42"/><circle class="halo" cx="420" cy="220" r="70"/><text x="420" y="220">Design</text></g>
+            <g class="node" data-n="2"><circle class="mask" cx="220" cy="420" r="36"/><circle class="halo" cx="220" cy="420" r="70"/><text x="220" y="420">Build</text></g>
+            <g class="node" data-n="3"><circle class="mask" cx="20" cy="220" r="38"/><circle class="halo" cx="20" cy="220" r="70"/><text x="20" y="220">Learn</text></g>
           </svg>
           <div class="loop-center"><div><span class="en">customer problem → shipped product</span><span class="es">problema del cliente → producto lanzado</span></div></div>
         </div>
