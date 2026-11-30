@@ -250,6 +250,31 @@
     .socials { display: flex; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
     footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 0 40px; }
 
+    /* ---------- Mobile ---------- */
+    .path .short { display: none; }
+    @media (max-width: 560px) {
+      .path .long { display: none; }
+      .path .short { display: inline; }
+    }
+    @media (max-width: 879px) {
+      .hero { min-height: auto; padding: 108px 0 64px; }
+      .scroll-hint { display: none; }
+      section.block { padding: 72px 0; }
+      .sub { margin-bottom: 36px; }
+      .contact { padding: 88px 0 64px; }
+      .stack-wrap { top: 60px; padding: 8px 0; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+      .stack { padding: 10px 14px 12px; border-radius: 16px; box-shadow: 0 10px 30px -20px rgba(0,0,0,.3); }
+      .stack-title { margin-bottom: 6px; font-size: 11px; }
+      .venn { aspect-ratio: 4.2; }
+      .venn .c { width: 23%; font-size: 10px; }
+      .c.design { left: 14%; } .c.product { left: 38.5%; } .c.build { left: 63%; }
+      .stack-caption { display: none; }
+      .progress { margin-top: 8px; }
+      .chapters { gap: 72px; padding-top: 24px; }
+      .chapter { opacity: .55; scroll-margin-top: 200px; }
+      .cta .btn { flex: 1 1 auto; justify-content: center; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal, h1 .line, .path .step, .path .arrow { opacity: 1 !important; transform: none !important; }
@@ -274,9 +299,9 @@
       <div class="grid-bg" aria-hidden="true"></div>
       <div class="wrap">
         <div class="path mono">
-          <span class="step">Product Designer</span><span class="arrow">→</span>
-          <span class="step">Product Manager</span><span class="arrow">→</span>
-          <span class="step">AI Product Builder</span>
+          <span class="step"><span class="long">Product Designer</span><span class="short">Designer</span></span><span class="arrow">→</span>
+          <span class="step"><span class="long">Product Manager</span><span class="short">PM</span></span><span class="arrow">→</span>
+          <span class="step"><span class="long">AI Product Builder</span><span class="short">AI Builder</span></span>
         </div>
         <h1 class="en"><span class="line">I designed it.</span><span class="line">I defined it.</span><span class="line">Now I <em>build</em> it.</span></h1>
         <h1 class="es"><span class="line">Lo diseñaba.</span><span class="line">Lo definía.</span><span class="line">Ahora lo <em>construyo</em>.</span></h1>
@@ -363,7 +388,7 @@
           </ul>
         </div>
         <div class="loop reveal" aria-hidden="true">
-          <svg viewBox="0 0 440 440">
+          <svg viewBox="-44 -44 528 528">
             <circle class="ring" cx="220" cy="220" r="200"/>
             <circle class="ring-progress" cx="220" cy="220" r="200"/>
             <g class="node" data-n="0"><circle cx="220" cy="20" r="38"/><text x="220" y="25">Discover</text></g>
