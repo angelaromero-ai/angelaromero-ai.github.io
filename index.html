@@ -161,7 +161,7 @@
     .layers { position: relative; width: 100%; }
     .layers svg { display: block; width: 100%; height: auto; overflow: visible; }
     .layers .sm { display: none; }
-    @media (max-width: 879px) { .layers .lg { display: none; } .layers .sm { display: block; } }
+    @media (max-width: 879px) { .layers .lg { display: none; } .layers .sm { display: block; max-width: 400px; margin: 0 auto; } }
     .lay { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
     .lay polygon {
       fill: url(#layFill); stroke: var(--dots); stroke-width: 1.4;
@@ -260,6 +260,10 @@
     @media (max-width: 560px) {
       .path .long { display: none; }
       .path .short { display: inline; }
+    }
+    @media (max-width: 359px) {
+      .path { gap: 6px; font-size: 12px; }
+      .path .step { padding: 5px 9px; }
     }
     @media (max-width: 879px) {
       .hero { min-height: auto; padding: 108px 0 64px; }
@@ -394,7 +398,7 @@
 
             <article class="chapter" data-step="2">
               <div class="num mono"><b>02</b> Product · Frenetic</div>
-              <h3><span class="en">End-to-end product in deep-tech</span><span class="es">Producto end-to-end en deep-tech</span></h3>
+              <h3><span class="en">End&#8209;to&#8209;end product in deep&#8209;tech</span><span class="es">Producto end&#8209;to&#8209;end en deep&#8209;tech</span></h3>
               <p class="where">Product Manager &amp; Design Lead <small>· Madrid — San Francisco</small></p>
               <p class="en">B2B SaaS to simulate and design industrial magnetic components. I own vision, roadmap and impact-based prioritization, continuous discovery and UX/UI, side by side with engineering and business. Here, AI orchestrates our simulation models and powers agents that take friction out of complex technical workflows.</p>
               <p class="es">SaaS B2B para simular y diseñar componentes magnéticos industriales. Llevo visión, roadmap y priorización por impacto, continuous discovery y UX/UI, codo con codo con ingeniería y negocio. Aquí la IA orquesta los modelos de simulación y agentes que quitan fricción a flujos técnicos complejos.</p>
