@@ -189,7 +189,7 @@
     [data-step="2"] .progress i { width: 66.6%; }
     [data-step="3"] .progress i { width: 100%; }
 
-    .chapters { display: flex; flex-direction: column; gap: 22vh; padding: 4vh 0 10vh; }
+    .chapters { display: flex; flex-direction: column; gap: 18vh; padding: 4vh 0 0; }
     @media (max-width: 879px) { .chapters { gap: 80px; } }
     .chapter { opacity: .35; transition: opacity .5s ease; }
     .chapter.active { opacity: 1; }
@@ -214,8 +214,7 @@
     }
     .loop svg { position: relative; width: 100%; height: 100%; overflow: visible; }
     .ring { fill: none; stroke: var(--dots); stroke-width: 1.6; stroke-dasharray: 1 7; stroke-linecap: round; }
-    .ring-progress { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 1200; animation: orbit 9s linear infinite; transform-origin: center; filter: drop-shadow(0 0 6px rgba(0,102,255,.9)); }
-    @keyframes orbit { to { stroke-dashoffset: -1257; } }
+    .ring-progress { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 140 1117; stroke-dashoffset: 1117; transition: stroke-dashoffset .9s cubic-bezier(.4,0,.2,1); filter: drop-shadow(0 0 6px rgba(0,102,255,.9)); }
     /* Each step sits in a dotted circle; the active one fills with blue */
     .node circle { fill: var(--bg); stroke: rgba(255,255,255,.5); stroke-width: 1.2; stroke-dasharray: 2 3; transition: fill .3s, stroke .3s; }
     .node text { font: 600 13px Inter, system-ui, sans-serif; fill: var(--text); text-anchor: middle; dominant-baseline: middle; }
@@ -524,13 +523,23 @@
       window.addEventListener('resize', updateStep);
       updateStep();
 
-      // Loop: highlight nodes in sequence
+      // Loop: highlight steps in sequence; the blue arc travels to the active step
       var nodes = document.querySelectorAll('.node');
-      var i = 0;
+      var arc = document.querySelector('.ring-progress');
+      var C = 2 * Math.PI * 200, TRAIL = 140, i = 0, turns = 0;
+      function light(k) {
+        nodes.forEach(function (n, j) { n.classList.toggle('hot', j === k); });
+        // Steps sit at 270°, 0°, 90°, 180° clockwise from 3 o'clock (Discover, Design, Build, Learn).
+        // The angle keeps growing so the arc always moves forward, never backwards.
+        var angle = 270 + 90 * (k + 4 * turns);
+        arc.style.strokeDashoffset = String(-(angle / 360 * C - TRAIL));
+      }
+      light(0);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setInterval(function () {
-          nodes.forEach(function (n, k) { n.classList.toggle('hot', k === i); });
-          i = (i + 1) % nodes.length;
+          i += 1;
+          if (i === nodes.length) { i = 0; turns += 1; }
+          light(i);
         }, 2250);
       }
     })();
