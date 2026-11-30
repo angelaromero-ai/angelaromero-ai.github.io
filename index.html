@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ángela Romero · AI Product Builder</title>
+  <meta name="description" content="Product Designer → Product Manager → AI Product Builder. I design, define and build products with AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --text: #17150f;
+      --muted: #6d685c;
+      --line: #e0dacd;
+      --accent: #e2541c;
+      --accent-soft: rgba(226, 84, 28, .12);
+      --design: #e2541c;
+      --product: #2f6fdf;
+      --build: #1f9d6b;
+      --glow: rgba(226, 84, 28, .16);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0e0c;
+        --surface: #181613;
+        --text: #f3efe6;
+        --muted: #a29c8f;
+        --line: #2b2823;
+        --accent: #ff7a45;
+        --accent-soft: rgba(255, 122, 69, .14);
+        --design: #ff7a45;
+        --product: #6b9cff;
+        --build: #3fd39a;
+        --glow: rgba(255, 122, 69, .14);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 17px/1.6 Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    [data-lang="es"] .en, [data-lang="en"] .es { display: none !important; }
+
+    /* ---------- Top bar ---------- */
+    .bar {
+      position: fixed; inset: 0 0 auto 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    }
+    .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-weight: 600; letter-spacing: -.01em; }
+    .logo span { color: var(--accent); }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .lang button {
+      font: 500 12px/1 "JetBrains Mono", monospace; color: var(--muted);
+      background: none; border: 0; border-radius: 999px; padding: 7px 11px; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: center;
+      padding: 110px 0 70px;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), var(--glow), transparent 60%);
+      transition: background .2s;
+    }
+    .grid-bg {
+      position: absolute; inset: 0; z-index: -2; opacity: .5;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+    }
+    .path {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--muted); margin-bottom: 28px;
+    }
+    .path .step {
+      border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+      background: var(--surface);
+      opacity: 0; transform: translateY(8px);
+      animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards;
+    }
+    .path .step:nth-of-type(1) { animation-delay: .1s; }
+    .path .step:nth-of-type(2) { animation-delay: .35s; }
+    .path .step:nth-of-type(3) { animation-delay: .6s; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .path .arrow { opacity: 0; animation: rise .5s ease forwards; }
+    .path .arrow:nth-of-type(1) { animation-delay: .25s; }
+    .path .arrow:nth-of-type(2) { animation-delay: .5s; }
+    h1 {
+      font: 400 clamp(46px, 8.5vw, 104px)/.98 "Instrument Serif", Georgia, serif;
+      letter-spacing: -.02em; margin: 0 0 28px; max-width: 13ch;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    h1 .line { display: block; opacity: 0; transform: translateY(24px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+    h1 .line:nth-child(2) { animation-delay: .15s; }
+    h1 .line:nth-child(3) { animation-delay: .3s; }
+    .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 54ch; margin: 0 0 36px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px; font-weight: 500; text-decoration: none;
+      border: 1px solid var(--line); color: var(--text); background: var(--surface);
+      transition: transform .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--text); }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      font-size: 12px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .scroll-hint i { width: 1px; height: 36px; background: linear-gradient(var(--muted), transparent); animation: drip 1.8s ease-in-out infinite; }
+
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* ---------- Section heads ---------- */
+    section.block { padding: 110px 0; border-top: 1px solid var(--line); }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+    h2 { font: 400 clamp(36px, 5.5vw, 60px)/1.02 "Instrument Serif", Georgia, serif; letter-spacing: -.015em; margin: 0 0 18px; max-width: 18ch; }
+    .sub { color: var(--muted); max-width: 56ch; margin: 0 0 56px; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Evolution (infographic) ---------- */
+    .evo { display: grid; grid-template-columns: 1fr; gap: 40px; }
+    @media (min-width: 880px) { .evo { grid-template-columns: 420px 1fr; gap: 72px; } }
+    .stack-wrap { position: sticky; top: 76px; align-self: start; z-index: 2; }
+    @media (max-width: 879px) {
+      .stack-wrap { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 12px 0; }
+    }
+    .stack {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      padding: 22px; box-shadow: 0 20px 60px -30px rgba(0,0,0,.25);
+    }
+    .stack-title { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+    .venn { position: relative; width: 100%; aspect-ratio: 1.35; }
+    @media (max-width: 879px) { .venn { aspect-ratio: 2.4; } }
+    .venn .c {
+      position: absolute; width: 48%; aspect-ratio: 1; border-radius: 50%;
+      border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+      display: grid; place-items: center; text-align: center;
+      font: 500 13px/1.2 "JetBrains Mono", monospace; color: var(--c);
+      opacity: .14; transform: scale(.82);
+      transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+      mix-blend-mode: multiply;
+    }
+    @media (prefers-color-scheme: dark) { .venn .c { mix-blend-mode: screen; } }
+    @media (max-width: 879px) { .venn .c { width: 34%; } }
+    .venn .c span { padding: 0 14%; }
+    .c.design { --c: var(--design); left: 4%; top: 4%; }
+    .c.product { --c: var(--product); right: 4%; top: 4%; }
+    .c.build { --c: var(--build); left: 26%; bottom: 0; }
+    @media (max-width: 879px) {
+      .c.design { left: 6%; top: 0; } .c.product { left: 33%; right: auto; top: 0; } .c.build { left: 60%; bottom: auto; top: 0; }
+    }
+    [data-step="1"] .c.design,
+    [data-step="2"] .c.design, [data-step="2"] .c.product,
+    [data-step="3"] .c { opacity: 1; transform: none; }
+    .center-dot {
+      position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(0);
+      width: 14px; height: 14px; border-radius: 50%; background: var(--text);
+      box-shadow: 0 0 0 6px var(--accent-soft);
+      transition: transform .6s cubic-bezier(.3,1.6,.4,1) .2s;
+    }
+    @media (max-width: 879px) { .center-dot { display: none; } }
+    [data-step="3"] .center-dot { transform: translate(-50%, -50%) scale(1); }
+    .stack-caption { margin-top: 14px; font-size: 14px; color: var(--muted); min-height: 2.6em; }
+    .stack-caption b { color: var(--text); font-weight: 600; }
+    .stack-caption [data-cap] { display: none; }
+    [data-step="1"] [data-cap="1"], [data-step="2"] [data-cap="2"], [data-step="3"] [data-cap="3"] { display: inline; }
+    .progress { height: 3px; background: var(--line); border-radius: 3px; margin-top: 16px; overflow: hidden; }
+    .progress i { display: block; height: 100%; width: 33.3%; background: var(--accent); transition: width .6s ease; }
+    [data-step="2"] .progress i { width: 66.6%; }
+    [data-step="3"] .progress i { width: 100%; }
+
+    .chapters { display: flex; flex-direction: column; gap: 22vh; padding: 4vh 0 10vh; }
+    @media (max-width: 879px) { .chapters { gap: 80px; } }
+    .chapter { opacity: .35; transition: opacity .5s ease; }
+    .chapter.active { opacity: 1; }
+    .chapter .num { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .chapter .num b { color: var(--c); font-weight: 500; }
+    .chapter .num::before { content: ""; width: 28px; height: 1px; background: var(--c); }
+    .chapter h3 { font: 400 clamp(30px, 4vw, 42px)/1.05 "Instrument Serif", Georgia, serif; margin: 0 0 6px; }
+    .chapter .where { font-weight: 500; margin: 0 0 16px; }
+    .chapter .where small { color: var(--muted); font-weight: 400; }
+    .chapter p { color: var(--muted); margin: 0 0 18px; max-width: 52ch; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .chips li { font: 400 12px/1 "JetBrains Mono", monospace; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+    .ch-design { --c: var(--design); }
+    .ch-product { --c: var(--product); }
+    .ch-build { --c: var(--build); }
+
+    /* ---------- Loop ---------- */
+    .loop-grid { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 880px) { .loop-grid { grid-template-columns: 1fr 1fr; } }
+    .loop { position: relative; width: min(420px, 100%); aspect-ratio: 1; margin: 0 auto; }
+    .loop svg { width: 100%; height: 100%; overflow: visible; }
+    .ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
+    .ring-progress { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 60 1200; animation: orbit 9s linear infinite; transform-origin: center; }
+    @keyframes orbit { to { stroke-dashoffset: -1257; } }
+    .node circle { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; transition: stroke .3s, fill .3s; }
+    .node text { font: 500 13px "JetBrains Mono", monospace; fill: var(--text); text-anchor: middle; }
+    .node.hot circle { stroke: var(--accent); fill: var(--accent-soft); }
+    .loop-center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+    .loop-center div { font: italic 400 26px/1.1 "Instrument Serif", Georgia, serif; max-width: 9ch; }
+    .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+    .points li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+    .points .k { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 0; text-align: center; }
+    .points b { display: block; font-weight: 600; margin-bottom: 2px; }
+    .points span { color: var(--muted); }
+
+    /* ---------- Toolkit marquee ---------- */
+    .marquee { margin-top: 48px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .track { display: flex; gap: 12px; width: max-content; animation: slide 32s linear infinite; }
+    .track span { font: 500 14px/1 "JetBrains Mono", monospace; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+    .track span i { font-style: normal; color: var(--muted); margin-right: 8px; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+    .marquee:hover .track { animation-play-state: paused; }
+
+    /* ---------- Contact ---------- */
+    .contact { text-align: center; padding: 130px 0 90px; border-top: 1px solid var(--line); }
+    .contact h2 { margin: 0 auto 28px; max-width: 14ch; }
+    .big-mail {
+      display: inline-block; font: 400 clamp(22px, 4vw, 38px)/1.2 "Instrument Serif", Georgia, serif;
+      color: var(--text); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 4px;
+      transition: color .2s; word-break: break-all;
+    }
+    .big-mail:hover { color: var(--accent); }
+    .socials { display: flex; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 0 40px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal, h1 .line, .path .step, .path .arrow { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+
+  <header class="bar">
+    <div class="wrap">
+      <div class="logo">Ángela Romero<span>.</span></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="path mono">
+          <span class="step">Product Designer</span><span class="arrow">→</span>
+          <span class="step">Product Manager</span><span class="arrow">→</span>
+          <span class="step">AI Product Builder</span>
+        </div>
+        <h1 class="en"><span class="line">I designed it.</span><span class="line">I defined it.</span><span class="line">Now I <em>build</em> it.</span></h1>
+        <h1 class="es"><span class="line">Lo diseñaba.</span><span class="line">Lo definía.</span><span class="line">Ahora lo <em>construyo</em>.</span></h1>
+        <p class="lede en">Product Manager &amp; Product Designer building AI-native products end-to-end. 6 years of growth product design in B2C, 3+ years as Product Manager &amp; Design Lead in deep-tech B2B SaaS, and now, with AI, I close the loop myself as an AI Product Builder: from customer problem to production software, no handoffs.</p>
+        <p class="lede es">Product Manager y Product Designer que construye productos AI-native de principio a fin. 6 años de growth product design en B2C, más de 3 como Product Manager y Design Lead en SaaS B2B deep-tech, y ahora, con IA, cierro el ciclo yo misma como AI Product Builder: del problema del cliente al software en producción, sin traspasos.</p>
+        <div class="cta">
+          <a class="btn primary" href="#evolution"><span class="en">See the journey</span><span class="es">Ver el recorrido</span> ↓</a>
+          <a class="btn" href="mailto:angelaromerodesign@gmail.com"><span class="en">Get in touch</span><span class="es">Hablemos</span></a>
+        </div>
+      </div>
+      <div class="scroll-hint mono" aria-hidden="true"><span>scroll</span><i></i></div>
+    </section>
+
+    <!-- EVOLUTION -->
+    <section class="block" id="evolution">
+      <div class="wrap">
+        <p class="eyebrow mono reveal"><span class="en">01 — The journey</span><span class="es">01 — El recorrido</span></p>
+        <h2 class="reveal"><span class="en">One profile, three layers.</span><span class="es">Un perfil, tres capas.</span></h2>
+        <p class="sub reveal"><span class="en">Each step didn't replace the last one: it stacked on top. That overlap is where I work today.</span><span class="es">Cada etapa no sustituyó a la anterior: se sumó encima. Ese solape es donde trabajo hoy.</span></p>
+
+        <div class="evo" id="evo" data-step="1">
+          <div class="stack-wrap">
+            <div class="stack">
+              <div class="stack-title mono"><span>skill_stack.svg</span><span id="stepLabel">01 / 03</span></div>
+              <div class="venn" aria-hidden="true">
+                <div class="c design"><span>Design</span></div>
+                <div class="c product"><span>Product</span></div>
+                <div class="c build"><span>Build</span></div>
+                <div class="center-dot"></div>
+              </div>
+              <div class="stack-caption">
+                <span data-cap="1"><b class="en">Design.</b><b class="es">Diseño.</b> <span class="en">Users, interfaces and experiments.</span><span class="es">Usuarios, interfaces y experimentos.</span></span>
+                <span data-cap="2"><b class="en">+ Product.</b><b class="es">+ Producto.</b> <span class="en">Vision, roadmap and impact.</span><span class="es">Visión, roadmap e impacto.</span></span>
+                <span data-cap="3"><b class="en">+ Build.</b><b class="es">+ Construir.</b> <span class="en">From problem to working software.</span><span class="es">Del problema al software funcionando.</span></span>
+              </div>
+              <div class="progress"><i></i></div>
+            </div>
+          </div>
+
+          <div class="chapters">
+            <article class="chapter ch-design" data-step="1">
+              <div class="num mono"><b>01</b> Design · Lookiero</div>
+              <h3><span class="en">Growth design at scale</span><span class="es">Growth design a escala</span></h3>
+              <p class="where">Senior Product Designer, Growth <small>· <span class="en">6 years</span><span class="es">6 años</span></small></p>
+              <p class="en">One of Europe's leading B2C e-commerce companies. I specialised in experimentation and A/B testing to move conversion and key metrics, iteration after iteration. That's where I learned to never decide without data: every hypothesis measured, every change validated.</p>
+              <p class="es">Uno de los e-commerce B2C líderes de Europa. Me especialicé en experimentación y tests A/B para mover la conversión y las métricas clave, iteración tras iteración. Ahí aprendí a no decidir nada sin datos: cada hipótesis, medida; cada cambio, validado.</p>
+              <ul class="chips"><li>UX/UI</li><li>A/B testing</li><li>Data-driven</li><li>Growth</li><li>B2C</li></ul>
+            </article>
+
+            <article class="chapter ch-product" data-step="2">
+              <div class="num mono"><b>02</b> Product · Frenetic</div>
+              <h3><span class="en">End-to-end product in deep-tech</span><span class="es">Producto completo en deep-tech</span></h3>
+              <p class="where">Product Manager &amp; Design Lead <small>· Madrid — San Francisco</small></p>
+              <p class="en">B2B SaaS for simulating and designing industrial magnetic components. I own vision, roadmap and impact- and data-driven prioritization, continuous discovery and UX/UI, hand in hand with engineering and business. AI orchestrates our simulation models and powers agents that remove friction from complex technical workflows.</p>
+              <p class="es">SaaS B2B de simulación y diseño de componentes magnéticos industriales. Llevo visión, roadmap y priorización basada en impacto y datos, discovery continuo y UX/UI, de la mano de ingeniería y negocio. La IA orquesta nuestros modelos de simulación y mueve agentes que quitan fricción a flujos técnicos complejos.</p>
+              <ul class="chips"><li>Roadmap</li><li>Discovery</li><li>B2B SaaS</li><li><span class="en">AI agents</span><span class="es">Agentes de IA</span></li></ul>
+            </article>
+
+            <article class="chapter ch-build" data-step="3">
+              <div class="num mono"><b>03</b> Build · <span class="en">Now</span><span class="es">Ahora</span></div>
+              <h3><span class="en">Closing the loop with AI</span><span class="es">Cerrando el ciclo con IA</span></h3>
+              <p class="where">AI Product Builder <small>· <span class="en">learning in public</span><span class="es">aprendiendo en abierto</span></small></p>
+              <p class="en">I design, build and ship with AI agents: from discovery to code, versioned in Git and deployed. Less handoff, faster learning, more impact. This site is part of it.</p>
+              <p class="es">Diseño, construyo y lanzo con agentes de IA: del discovery al código, versionado en Git y desplegado. Menos traspasos, aprendizaje más rápido, más impacto. Esta web es parte de ello.</p>
+              <ul class="chips"><li>Claude Code</li><li>Git &amp; GitHub</li><li>Next.js</li><li>Vercel</li></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOOP -->
+    <section class="block" id="how">
+      <div class="wrap loop-grid">
+        <div>
+          <p class="eyebrow mono reveal"><span class="en">02 — How I work</span><span class="es">02 — Cómo trabajo</span></p>
+          <h2 class="reveal"><span class="en">The whole loop, one person.</span><span class="es">El ciclo entero, una persona.</span></h2>
+          <p class="sub reveal"><span class="en">AI doesn't replace product thinking: it shortens the distance between deciding and learning.</span><span class="es">La IA no sustituye el criterio de producto: acorta la distancia entre decidir y aprender.</span></p>
+          <ul class="points reveal">
+            <li><span class="k">01</span><div><b>Discover</b><span class="en">Start from the customer problem, not the feature.</span><span class="es">Empezar por el problema del cliente, no por la funcionalidad.</span></div></li>
+            <li><span class="k">02</span><div><b>Design</b><span class="en">Shape the experience with a designer's eye.</span><span class="es">Dar forma a la experiencia con ojo de diseñadora.</span></div></li>
+            <li><span class="k">03</span><div><b>Build</b><span class="en">Prototype and ship real software with AI.</span><span class="es">Prototipar y lanzar software real con IA.</span></div></li>
+            <li><span class="k">04</span><div><b>Learn</b><span class="en">Measure before opinions. Iterate on data, not hunches.</span><span class="es">Medir antes de opinar. Iterar con datos, no con intuiciones.</span></div></li>
+          </ul>
+        </div>
+        <div class="loop reveal" aria-hidden="true">
+          <svg viewBox="0 0 440 440">
+            <circle class="ring" cx="220" cy="220" r="200"/>
+            <circle class="ring-progress" cx="220" cy="220" r="200"/>
+            <g class="node" data-n="0"><circle cx="220" cy="20" r="38"/><text x="220" y="25">Discover</text></g>
+            <g class="node" data-n="1"><circle cx="420" cy="220" r="38"/><text x="420" y="225">Design</text></g>
+            <g class="node" data-n="2"><circle cx="220" cy="420" r="38"/><text x="220" y="425">Build</text></g>
+            <g class="node" data-n="3"><circle cx="20" cy="220" r="38"/><text x="20" y="225">Learn</text></g>
+          </svg>
+          <div class="loop-center"><div><span class="en">customer problem → shipped product</span><span class="es">problema del cliente → producto lanzado</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLKIT -->
+    <section class="block" id="toolkit">
+      <div class="wrap">
+        <p class="eyebrow mono reveal"><span class="en">03 — Toolkit</span><span class="es">03 — Herramientas</span></p>
+        <h2 class="reveal"><span class="en">Design tools, product rituals, code.</span><span class="es">Diseño, rituales de producto y código.</span></h2>
+      </div>
+      <div class="marquee" aria-label="Toolkit">
+        <div class="track">
+          <span><i>design</i>Figma</span><span><i>design</i>UX/UI</span><span><i>product</i>Discovery</span><span><i>product</i>Roadmapping</span><span><i>growth</i>A/B testing</span><span><i>build</i>Claude Code</span><span><i>build</i>Git &amp; GitHub</span><span><i>build</i>Next.js</span><span><i>ship</i>Vercel</span><span><i>ai</i>Agents</span>
+          <span aria-hidden="true"><i>design</i>Figma</span><span aria-hidden="true"><i>design</i>UX/UI</span><span aria-hidden="true"><i>product</i>Discovery</span><span aria-hidden="true"><i>product</i>Roadmapping</span><span aria-hidden="true"><i>growth</i>A/B testing</span><span aria-hidden="true"><i>build</i>Claude Code</span><span aria-hidden="true"><i>build</i>Git &amp; GitHub</span><span aria-hidden="true"><i>build</i>Next.js</span><span aria-hidden="true"><i>ship</i>Vercel</span><span aria-hidden="true"><i>ai</i>Agents</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="eyebrow mono reveal"><span class="en">04 — Contact</span><span class="es">04 — Contacto</span></p>
+        <h2 class="reveal"><span class="en">Let's build something useful.</span><span class="es">Construyamos algo útil.</span></h2>
+        <a class="big-mail reveal" href="mailto:angelaromerodesign@gmail.com">angelaromerodesign@gmail.com</a>
+        <div class="socials reveal">
+          <a class="btn" href="https://www.linkedin.com/in/aromeropd/" rel="me">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/angelaromero-ai" rel="me">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">
+    <span class="en">Designed and built with AI · versioned in Git · © Ángela Romero</span>
+    <span class="es">Diseñada y construida con IA · versionada en Git · © Ángela Romero</span>
+  </footer>
+
+  <script>
+    (function () {
+      // Language
+      var body = document.body;
+      var buttons = document.querySelectorAll('.lang button');
+      function setLang(lang) {
+        body.setAttribute('data-lang', lang);
+        document.documentElement.lang = lang;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+      if ((navigator.language || '').toLowerCase().indexOf('es') === 0) setLang('es');
+
+      // Hero spotlight follows the cursor
+      var hero = document.querySelector('.hero');
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+
+      // Reveal on scroll
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: .15 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+      // Evolution: active chapter drives the skill-stack diagram
+      var evo = document.getElementById('evo');
+      var label = document.getElementById('stepLabel');
+      var chapters = document.querySelectorAll('.chapter');
+      var current = null;
+      function updateStep() {
+        var mid = window.innerHeight * 0.5, best = chapters[0], bestD = Infinity;
+        chapters.forEach(function (c) {
+          var r = c.getBoundingClientRect();
+          var d = Math.abs((r.top + r.bottom) / 2 - mid);
+          if (d < bestD) { bestD = d; best = c; }
+        });
+        if (best === current) return;
+        current = best;
+        var s = best.dataset.step;
+        evo.setAttribute('data-step', s);
+        label.textContent = '0' + s + ' / 03';
+        chapters.forEach(function (c) { c.classList.toggle('active', c === best); });
+      }
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(function () { updateStep(); ticking = false; }); }
+      }, { passive: true });
+      window.addEventListener('resize', updateStep);
+      updateStep();
+
+      // Loop: highlight nodes in sequence
+      var nodes = document.querySelectorAll('.node');
+      var i = 0;
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(function () {
+          nodes.forEach(function (n, k) { n.classList.toggle('hot', k === i); });
+          i = (i + 1) % nodes.length;
+        }, 2250);
+      }
+    })();
+  </script>
+</body>
+</html>
