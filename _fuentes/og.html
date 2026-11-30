@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;600&family=JetBrains+Mono:wght@400&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#08090a;color:#f7f8f8}
+  body{position:relative;font-family:Inter,sans-serif}
+  .grid{position:absolute;inset:0;opacity:.6;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 70%)}
+  .text{position:absolute;left:80px;top:78px;width:600px}
+  .path{font:400 17px "JetBrains Mono",monospace;color:#8a8f98;display:flex;gap:10px;align-items:center;margin-bottom:34px}
+  .path b{font-weight:400;color:#f7f8f8;border:1px solid #0066ff;background:rgba(0,102,255,.18);border-radius:999px;padding:6px 14px}
+  h1{font:400 92px/.98 "Instrument Serif",serif;letter-spacing:-.02em;margin:0}
+  h1 em{font-style:italic}
+  .name{position:absolute;left:80px;bottom:64px;font:600 22px Inter,sans-serif;letter-spacing:-.01em}
+  .name span{color:#8a8f98;font-weight:500}
+  svg{position:absolute;right:40px;top:95px;width:470px;overflow:visible}
+  .lay polygon{fill:url(#f);stroke:rgba(255,255,255,.5);stroke-width:1.6;stroke-dasharray:1.5 5;stroke-linecap:round}
+  .lay text{font:italic 400 36px "Instrument Serif",serif;fill:#f7f8f8;text-anchor:middle;dominant-baseline:middle}
+  .stem{stroke:rgba(255,255,255,.22);stroke-width:1.2;stroke-dasharray:1.5 5;stroke-linecap:round}
+</style></head>
+<body>
+  <div class="grid"></div>
+  <div class="text">
+    <div class="path">Product Designer → Product Manager → <b>AI Product Builder</b></div>
+    <h1>I designed it.<br>I defined it.<br>Now I <em>build</em> it.</h1>
+  </div>
+  <div class="name">Ángela Romero <span>· angelaromero-ai.github.io</span></div>
+  <svg viewBox="-250 -200 500 400">
+    <defs>
+      <linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0066ff" stop-opacity=".6"/><stop offset=".6" stop-color="#0066ff" stop-opacity=".14"/><stop offset="1" stop-color="#0066ff" stop-opacity=".02"/></linearGradient>
+      <radialGradient id="g"><stop offset="0" stop-color="#3d8bff" stop-opacity=".85"/><stop offset="1" stop-color="#0066ff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="0" cy="-120" rx="240" ry="115" fill="url(#g)"/>
+    <line class="stem" x1="-210" y1="-120" x2="-210" y2="120"/><line class="stem" x1="210" y1="-120" x2="210" y2="120"/><line class="stem" x1="0" y1="-58" x2="0" y2="182"/>
+    <g class="lay" transform="translate(0,120)"><polygon points="0,-62 210,0 0,62 -210,0"/><text>Design</text></g>
+    <g class="lay"><polygon points="0,-62 210,0 0,62 -210,0"/><text>Product</text></g>
+    <g class="lay" transform="translate(0,-120)"><polygon points="0,-62 210,0 0,62 -210,0"/><text>Build</text></g>
+  </svg>
+</body></html>
